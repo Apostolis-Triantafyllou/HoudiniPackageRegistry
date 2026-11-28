@@ -19,14 +19,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v6
 
-      - name: Create Release
-        uses: nekofar/create-github-release@v1
-        with:
-          tag: ${{ github.ref_name }}
-          title: Release ${{ github.ref_name }}
-          latest: true
-          token: ${{ github.token }}
-
       - name: Docker metadata
         id: meta
         uses: docker/metadata-action@v6
