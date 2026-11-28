@@ -51,6 +51,14 @@ function requireReadAccess(): void {
 	}
 }
 
+function requireReadAccessOrAdmin(): void {
+	if (!isReadAuthenticated() && !isAdminAuthenticated()) {
+		header('WWW-Authenticate: Basic realm="Package Server"');
+		http_response_code(401);
+		exit('Authentication required.');
+	}
+}
+
 $indexFile = $dataPath . '/index.json';
 if (!file_exists($indexFile) || filesize($indexFile) === 0) {
 	file_put_contents($indexFile, '[]', LOCK_EX);
@@ -113,9 +121,9 @@ if (preg_match('#^/delete/(\d+)$#', $url, $matches)) {
 
 switch ($url) {
 	case "/":
-		requireAdmin();
-
 		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+			requireAdmin();
+
 			$hasFile = isset($_FILES['file']) && $_FILES['file']['error'] !== UPLOAD_ERR_NO_FILE;
 
 			$displayName = trim($_POST['display_name'] ?? '');
@@ -223,7 +231,9 @@ switch ($url) {
 
 			header('Location: /');
 			exit;
-		} else { ?>
+		} else {
+			requireReadAccessOrAdmin();
+			?>
 			<!DOCTYPE html>
 			<html>
 				<head>
@@ -404,7 +414,7 @@ switch ($url) {
 						<textarea name="description" placeholder="Description"></textarea>
 
 						<p>ZIP file:</p>
-						<input type="file" name="file" accept=".zip">
+						<input type="file" name="file" accept=".zip" required>
 
 						<p><button type="submit">Add Package</button></p>
 					</form>
