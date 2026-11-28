@@ -39,10 +39,10 @@ curl -u "ADMIN_USER:ADMIN_PASS" \
 ### Downloading packages
 The index endpoint must be added to the Launcher's `Package_Source_Urls` setting:
 ```ini
-Package_Source_Urls=https://www.sidefx.com/download/download-labs/packages/, "http://example.com/index.json"
+Package_Source_Urls=https://www.sidefx.com/download/download-labs/packages/, http://example.com/index.json
 ```
 Or, if token protected:
 ```ini
-Package_Source_Urls=https://www.sidefx.com/download/download-labs/packages/, "http://example.com/index.json?token=READ_TOKEN"
+Package_Source_Urls=https://www.sidefx.com/download/download-labs/packages/, http://example.com/index.json?token=READ_TOKEN
 ```
 On Linux, the configuration file may be found at `~/.config/sidefx/launcher.conf`.
