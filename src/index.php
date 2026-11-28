@@ -256,6 +256,8 @@ switch ($url) {
 
 						body > h1,
 						body > h2,
+						body > h3,
+						body > p,
 						body > form,
 						body > table {
 							max-width: 1200px;
@@ -273,6 +275,18 @@ switch ($url) {
 							font-size: 18px;
 							margin-top: 36px;
 							margin-bottom: 16px;
+						}
+
+						h3 {
+							font-size: 12px;
+							margin-top: 36px;
+							margin-bottom: 12px;
+						}
+
+						p {
+							margin: 16px auto 0;
+							color: #9ca3af;
+							font-size: 12px;
 						}
 
 						form {
@@ -401,6 +415,14 @@ switch ($url) {
 				<body>
 					<h1><?= htmlspecialchars($instanceName) ?></h1>
 
+					<h2>Package Index URL</h2>
+
+					<h3>
+						<a href="<?= htmlspecialchars($baseUrl . '/index.json' . ($readToken !== '' ? '?token=' . urlencode($readToken) : '')) ?>">
+							<?= htmlspecialchars($baseUrl . '/index.json' . ($readToken !== '' ? '?token=' . urlencode($readToken) : '')) ?>
+						</a>
+					</h3>
+
 					<h2>Add Package</h2>
 
 					<form method="POST" action="/" enctype="multipart/form-data">
@@ -455,12 +477,16 @@ switch ($url) {
 							<?php endforeach; ?>
 						</tbody>
 					</table>
+
+					<p>
+						Powered by <a href="https://github.com/Apostolis-Triantafyllou/HoudiniPackageRegistry" target="_blank" rel="noopener noreferrer">Apostolis-Triantafyllou/HoudiniPackageRegistry</a>.
+					</p>
 				</body>
 			</html>
 		<?php }
 		break;
 	case "/index.json":
-		requireReadAccess();
+		requireReadAccessOrAdmin();
 
 		$outputPackages = $packages;
 
