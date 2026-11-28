@@ -2,8 +2,7 @@ FROM php:8.4-apache
 
 RUN apt-get update && apt-get install -y \
 		libzip-dev \
-		libcurl4-openssl-dev \
-	&& docker-php-ext-install -j$(nproc) curl zip \
+	&& docker-php-ext-install -j$(nproc) zip \
 	&& rm -rf /var/lib/apt/lists/*
 
 RUN echo "upload_max_filesize=2000M" > /usr/local/etc/php/conf.d/uploads.ini \
