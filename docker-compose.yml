@@ -1,0 +1,15 @@
+services:
+  webserver:
+    build: .
+    user: 1000:1000
+    environment:
+      INSTANCE_NAME: "Houdini Package Server"
+      DATA_PATH: "/data"
+      ADMIN_USER: "admin"
+      ADMIN_PASS: "admin"
+      READ_TOKEN: "bfe288da419b1d07c9c6f6c182d9b66a55e81514ee6335509af277a5eca96179"
+    ports:
+      - "80:80"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
