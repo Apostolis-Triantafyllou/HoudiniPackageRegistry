@@ -3,7 +3,7 @@ services:
     image: ghcr.io/apostolis-triantafyllou/houdinipackageregistry:latest
     user: 1000:1000
     environment:
-      INSTANCE_NAME: "Houdini Package Server"
+      INSTANCE_NAME: "Houdini Package Registry"
       DATA_PATH: "/data"
       ADMIN_USER: "admin"
       ADMIN_PASS: "admin"

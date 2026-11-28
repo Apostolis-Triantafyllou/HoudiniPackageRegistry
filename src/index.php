@@ -1,5 +1,5 @@
 <?php
-$instanceName = getenv('INSTANCE_NAME') ?: 'Houdini Package Server';
+$instanceName = getenv('INSTANCE_NAME') ?: 'Houdini Package Registry';
 $dataPath = getenv('DATA_PATH');
 
 if ($dataPath === false || $dataPath === '' || !is_dir($dataPath)) {
@@ -38,7 +38,7 @@ function isReadAuthenticated(): bool {
 
 function requireAdmin(): void {
 	if (!isAdminAuthenticated()) {
-		header('WWW-Authenticate: Basic realm="Package Server"');
+		header('WWW-Authenticate: Basic realm="' . $instanceName . '"');
 		http_response_code(401);
 		exit('Authentication required.');
 	}
@@ -53,7 +53,7 @@ function requireReadAccess(): void {
 
 function requireReadAccessOrAdmin(): void {
 	if (!isReadAuthenticated() && !isAdminAuthenticated()) {
-		header('WWW-Authenticate: Basic realm="Package Server"');
+		header('WWW-Authenticate: Basic realm="' . $instanceName . '"');
 		http_response_code(401);
 		exit('Authentication required.');
 	}
